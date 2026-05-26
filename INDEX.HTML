@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הזמנה לאירוסין - ברוך ורבקה</title>
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Assistant:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            /* רקע ורוד פסטל עדין ומתוק */
+            background: radial-gradient(circle at top right, #ffe6ea 0%, #fcf0f2 50%, #fbdbe0 100%);
+            color: #5d1a38;
+            font-family: 'Assistant', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Fireworks Canvas */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 10px 30px rgba(244, 143, 177, 0.15); }
+            50% { box-shadow: 0 15px 40px rgba(244, 143, 177, 0.35); }
+            100% { box-shadow: 0 10px 30px rgba(244, 143, 177, 0.15); }
+        }
+
+        /* Layout */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .invitation-card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #ffb6c1;
+            padding: 55px 45px;
+            border-radius: 35px; /* פינות עגולות ורכות יותר */
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            animation: pulseGlow 4s infinite, fadeInUp 1s ease-out, float 6s ease-in-out infinite;
+            position: relative;
+        }
+
+        /* Decorative Elements */
+        .invitation-card::before {
+            content: "✨🌸✨";
+            position: absolute;
+            font-size: 26px;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fbdbe0;
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 2px solid #ffb6c1;
+        }
+
+        h1 {
+            font-family: 'Varela Round', sans-serif;
+            color: #c2185b;
+            font-size: 3.2rem;
+            margin: 15px 0;
+            line-height: 1.2;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        .names {
+            font-size: 3.2rem;
+            margin-bottom: 5px;
+        }
+
+        .ampersand {
+            font-family: 'Assistant', sans-serif;
+            font-size: 1.8rem;
+            color: #f48fb1;
+            margin: 0 15px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin: 12px 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .highlight {
+            color: #c2185b;
+            font-weight: 800;
+            font-size: 1.6rem;
+            font-family: 'Varela Round', sans-serif;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffb6c1, transparent);
+            margin: 25px 0;
+            opacity: 0;
+            border-radius: 50%;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
+        }
+
+        /* Calendar Button */
+        .calendar-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff80ab, #f48fb1);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 35px;
+            font-size: 1.3rem;
+            font-family: 'Varela Round', sans-serif;
+            border-radius: 50px;
+            margin-top: 25px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.2s forwards;
+            box-shadow: 0 6px 20px rgba(244, 143, 177, 0.4);
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .calendar-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(244, 143, 177, 0.6);
+            background: linear-gradient(135deg, #f48fb1, #ff80ab);
+            border: 2px solid #fff;
+        }
+
+        .calendar-icon {
+            margin-left: 10px;
+            font-size: 1.5rem;
+        }
+
+        .sign-off {
+            font-family: 'Varela Round', sans-serif;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #d81b60;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div class="container">
+        <div class="invitation-card">
+            <p style="font-size: 1.4rem; font-weight: 600; color: #880e4f;">מתרגשת ושמחה להזמינכן לשמחת האירוסין שלי! 🌸</p>
+            
+            <h1 class="names">
+                ברוך ישראל
+                <br>
+                <span class="ampersand">עב״ג</span>
+                <br>
+                רבקה
+            </h1>
+            
+            <div class="divider"></div>
+            
+            <p>
+                השמחה תתקיים בשעה טובה ומוצלחת ביום שני, כ"ג סיוון
+            </p>
+            <p class="highlight">
+                באולמי "אור אברהם"<br>
+                <span style="font-size: 1.2rem; color: #880e4f; font-weight: 600; font-family: 'Assistant', sans-serif;">רח' הרב הירש 19, בני ברק</span>
+            </p>
+            
+            <div class="divider"></div>
+            
+            <p style="font-size: 1.3rem; font-weight: 600;">אשמח לראותכן משתתפות בשמחתי</p>
+            
+            <div class="sign-off">
+                — מחכה לכן מאד!
+                <br>
+                רבקי
+            </div>
+
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=אירוסין+-+ברוך+ורבקה&details=אשמח+לראותכן+משתתפות+בשמחתי!&location=אולמי+אור+אברהם,+הרב+הירש+19,+בני+ברק" target="_blank" class="calendar-btn">
+                <span class="calendar-icon">📅</span> שמירה ביומן
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // --- Fireworks Animation Script ---
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        // צבעים מתוקים ורכים יותר
+        const colors = ['#f48fb1', '#ff80ab', '#ffffff', '#fce4ec', '#ffb6c1'];
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 6, // תנועה רכה יותר
+                    y: (Math.random() - 0.5) * 6
+                };
+                this.alpha = 1;
+                this.friction = 0.96;
+                this.gravity = 0.03; // נפילה עדינה יותר
+                this.size = Math.random() * 2.5 + 1;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.01;
+                this.draw();
+            }
+        }
+
+        function createFirework(x, y) {
+            const particleCount = 50;
+            for (let i = 0; i < particleCount; i++) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.fillStyle = 'rgba(252, 240, 242, 0.25)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((particle, index) => {
+                if (particle.alpha <= 0) {
+                    particles.splice(index, 1);
+                } else {
+                    particle.update();
+                }
+            });
+        }
+
+        setInterval(() => {
+            if(Math.random() < 0.4) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * (canvas.height / 2);
+                createFirework(x, y);
+            }
+        }, 1000);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        window.onload = () => {
+            animate();
+            setTimeout(() => createFirework(canvas.width / 4, canvas.height / 3), 400);
+            setTimeout(() => createFirework(canvas.width * 0.75, canvas.height / 4), 900);
+            setTimeout(() => createFirework(canvas.width / 2, canvas.height / 5), 1400);
+        };
+    </script>
+</body>
+</html>
